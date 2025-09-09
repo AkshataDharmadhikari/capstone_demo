@@ -1,0 +1,39 @@
+<div class="home-container">
+  <div class="welcome-card">
+    <h1>Welcome to ChatWithDocument</h1>
+    <p>You have successfully logged in! This is where you'll be able to upload and chat with your PDF documents.</p>
+   
+    <!-- Upload PDFs Button -->
+    <div class="upload-section" style="margin-top: 20px;">
+      <h3>📄 Upload PDFs</h3>
+      <button (click)="triggerFileInput()">Select PDFs</button>
+      <input type="file" #fileInput style="display: none;" (change)="onFileSelected($event)" multiple accept=".pdf" />
+    </div>
+ 
+    <!-- Show uploaded file names -->
+    <div *ngIf="uploadedFiles.length > 0" style="margin-top: 20px;">
+      <h4>Uploaded Files:</h4>
+      <ul>
+        <li *ngFor="let file of uploadedFiles">{{ file }}</li>
+      </ul>
+    </div>
+ 
+    <!-- Show success/error message -->
+    <div *ngIf="uploadMessage" style="margin-top: 10px; color: green;">
+      {{ uploadMessage }}
+    </div>
+ 
+    <!-- Other features -->
+    <div class="features">
+      <div class="feature">
+        <h3>💬 Chat with AI</h3>
+        <p>Ask questions about your documents</p>
+      </div>
+      <div class="feature">
+        <h3>📚 Save Conversations</h3>
+        <p>Keep track of your chat history</p>
+      </div>
+    </div>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</div>
